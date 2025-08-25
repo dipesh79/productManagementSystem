@@ -3,6 +3,7 @@
 namespace App\Observers;
 
 use App\Models\Product;
+use App\Models\User;
 
 class ProductObserver
 {
@@ -11,7 +12,10 @@ class ProductObserver
      */
     public function created(Product $product): void
     {
-        $product->update(['code' => generateProductCode()]);
+        $admin = User::where('role', 'admin')->first();
+        if ($admin) {
+            $admin->notify(new \App\Notifications\NewProductNotification($product));
+        }
     }
 
     /**

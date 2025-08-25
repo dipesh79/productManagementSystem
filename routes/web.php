@@ -18,11 +18,11 @@ Route::middleware(['auth'])->group(function () {
 
     Route::middleware(['admin'])->prefix('admin')->as('admin.')->group(function () {
         Route::get('products', [\App\Http\Controllers\Admin\ProductController::class, 'index'])->name('products.index');
-        Route::post('/products/{product}/approve', [\App\Http\Controllers\Admin\ProductController::class, 'approve'])->name('products.approve');
-        Route::post('/products/{product}/reject', [\App\Http\Controllers\Admin\ProductController::class, 'reject'])->name('products.reject');
+        Route::post('/products/{product}/approve',
+            [\App\Http\Controllers\Admin\ProductController::class, 'approve'])->name('products.approve');
+        Route::post('/products/{product}/reject',
+            [\App\Http\Controllers\Admin\ProductController::class, 'reject'])->name('products.reject');
     });
-
-
 });
 
 
