@@ -10,7 +10,7 @@ class LandingController extends Controller
     {
         $products = Product::approved()
             ->latest()
-            ->paginate(10);
+            ->paginate(12);
 
         return view('landing', compact('products'));
     }
