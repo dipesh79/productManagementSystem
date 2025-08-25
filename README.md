@@ -63,7 +63,7 @@ php artisan queue:work
 Or Run this command for all above commands in one terminal:
 
 ```aiignore
-comopser run dev
+composer run dev
 ```
 
 10. **Credentials:**
